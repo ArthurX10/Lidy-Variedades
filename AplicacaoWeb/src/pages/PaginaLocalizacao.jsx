@@ -1,6 +1,5 @@
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { FaLocationDot } from 'react-icons/fa6';
 import './PaginaLocalizacao.css';
 
 const endereco = 'Sítio Cruz das Almas, Zona Rural, Guaraciaba do Norte, CE';
@@ -13,7 +12,7 @@ export default function PaginaLocalizacao() {
       <Header />
       <main className="localizacao-page">
         <div className="localizacao-card">
-          <FaLocationDot aria-hidden="true" />
+          <i className="pi pi-map-marker" aria-hidden="true" />
           <h1>Onde estamos</h1>
           <p>{endereco}</p>
           <p>Atendimento de segunda a sexta, das 08h às 18h, e aos sábados, das 08h às 13h.</p>

@@ -1,0 +1,76 @@
+name: CI - Build and Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: [ 21 ]
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: testuser
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB: testdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      - name: Build Backend
+        run: |
+          cd backend
+          mvn -B verify -DskipTests=false
+
+      - name: Build Desktop
+        run: |
+          cd desktop
+          mvn -B verify -DskipTests=false
+
+  frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: AplicacaoWeb/package-lock.json
+
+      - name: Install dependencies
+        working-directory: AplicacaoWeb
+        run: npm ci
+
+      - name: Run Lint
+        working-directory: AplicacaoWeb
+        run: npm run lint
+
+      - name: Build Frontend
+        working-directory: AplicacaoWeb
+        run: npm run build

@@ -39,7 +39,23 @@ DB_PASSWORD=<senha>
 ADMIN_EMAIL=<email-do-administrador>
 ADMIN_PASSWORD=<senha-forte-do-administrador>
 APP_CORS_ALLOWED_ORIGIN=http://localhost:5173
+APP_COOKIE_SECURE=false
+LIDY_API_URL=http://localhost:8080
 ```
+
+**Variáveis disponíveis:**
+
+| Variável | Padrão | Descrição |
+|----------|--------|-----------|
+| `DB_URL` | obrigatório | URL JDBC do PostgreSQL |
+| `DB_USERNAME` | obrigatório | Usuário do banco de dados |
+| `DB_PASSWORD` | obrigatório | Senha do banco de dados |
+| `ADMIN_EMAIL` | obrigatório | Email do administrador para login |
+| `ADMIN_PASSWORD` | obrigatório | Senha do administrador |
+| `APP_CORS_ALLOWED_ORIGIN` | `https://aplicacaoweb-eight.vercel.app,http://localhost:5173,http://127.0.0.1:5173` | Origens CORS permitidas |
+| `APP_COOKIE_SECURE` | `false` | Se `true`, cookies requerem HTTPS (produção) |
+| `APP_SEED_SAMPLE_PRODUCTS` | `false` | Gera produtos de teste na inicialização |
+| `LIDY_API_URL` | `https://lidy-variedades.onrender.com` | URL da API para o desktop |
 
 As credenciais administrativas são obrigatórias para iniciar o backend e não devem
 ser versionadas. O backend usa uma sessão protegida por CSRF; as operações de
@@ -112,13 +128,18 @@ o backend empacotado se ele não estiver disponível.
 
 ```
 LidyVariedades/
-├── backend/          # API REST (Spring Boot)
+├── backend/              # API REST (Spring Boot)
 │   ├── src/
 │   └── pom.xml
-├── desktop/          # Aplicativo Desktop (JavaFX)
+├── desktop/              # Aplicativo Desktop (JavaFX)
 │   ├── src/
 │   └── pom.xml
+├── AplicacaoWeb/         # Loja Web (React + Vite)
+│   ├── src/
+│   ├── index.html
+│   └── package.json
 ├── .gitignore
+├── gerar_executavel.bat  # Script de build para .exe
 └── README.md
 ```
 

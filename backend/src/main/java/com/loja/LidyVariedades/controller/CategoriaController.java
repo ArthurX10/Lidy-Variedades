@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = "/categorias", produces = "application/json")
+@RequestMapping(value = {"/categorias", "/api/desktop/categorias"}, produces = "application/json")
 public class CategoriaController {
     
     @Autowired

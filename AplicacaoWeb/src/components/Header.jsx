@@ -1,6 +1,5 @@
 import Logo from './Logo';
 import './Header.css';
-import { FaBagShopping, FaBars, FaMagnifyingGlass, FaWhatsapp, FaXmark } from 'react-icons/fa6';
 import { IconField } from 'primereact/iconfield';
 import { InputIcon } from 'primereact/inputicon';
 import { InputText } from 'primereact/inputtext';
@@ -42,7 +41,7 @@ const Header = () => {
             aria-controls="header-navigation"
             onClick={() => setMenuAberto((aberto) => !aberto)}
           >
-            {menuAberto ? <FaXmark aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+            {menuAberto ? <i className="pi pi-times" aria-hidden="true" /> : <i className="pi pi-bars" aria-hidden="true" />}
           </button>
 
           <Link className="header-logo" to="/" aria-label="Lidy Variedades - página inicial">
@@ -78,12 +77,12 @@ const Header = () => {
               />
             </IconField>
             <button type="submit" className="header-search-submit" aria-label="Buscar">
-              <FaMagnifyingGlass aria-hidden="true" />
+              <i className="pi pi-search" aria-hidden="true" />
             </button>
           </form>
 
           <Link className="header-cart-link" to="/carrinho" aria-label={`Carrinho, ${itemCount} itens`}>
-            <FaBagShopping aria-hidden="true" />
+            <i className="pi pi-shopping-cart" aria-hidden="true" />
             <span className="header-cart-label">Carrinho</span>
             <span className="header-cart-count">{itemCount}</span>
           </Link>
@@ -94,7 +93,7 @@ const Header = () => {
             rel="noreferrer"
             aria-label="Fale pelo WhatsApp"
           >
-            <FaWhatsapp size={25} color="#25D366" className="whatsapp-btn" />
+            <i className="pi pi-whatsapp" aria-hidden="true" style={{ color: '#25D366' }} />
           </a>
         </div>
       </header>

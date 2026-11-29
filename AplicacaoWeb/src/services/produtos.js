@@ -1,5 +1,5 @@
 import imagemPadrao from '../assets/download.jpg';
-import { getCatalogProducts, getProducts, getProductById } from './api';
+import { getCatalogProducts, getAdminProducts, getProductById } from './api';
 import { precoEfetivo, produtoEstaEmPromocao } from './catalogo';
 
 const moeda = new Intl.NumberFormat('pt-BR', {
@@ -42,7 +42,7 @@ export async function listarProdutos() {
 }
 
 export async function listarProdutosAdmin() {
-  const produtos = await getProducts();
+  const produtos = await getAdminProducts();
   if (!Array.isArray(produtos)) {
     throw new Error('A API retornou uma lista de produtos inválida.');
   }

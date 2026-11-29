@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { FaGear, FaHouse, FaTag } from 'react-icons/fa6';
 import { logout } from '../services/api';
 import './AdminSidebar.css';
 
@@ -28,18 +27,18 @@ export default function AdminSidebar() {
           className={({ isActive }) => `admin-sidebar-link${isActive ? ' active' : ''}`}
           to="/admin/produtos"
         >
-          <FaTag aria-hidden="true" />
+          <i className="pi pi-tag" aria-hidden="true" />
           <span>Produtos</span>
         </NavLink>
         <NavLink
           className={({ isActive }) => `admin-sidebar-link${isActive ? ' active' : ''}`}
           to="/admin/configuracoes"
         >
-          <FaGear aria-hidden="true" />
+          <i className="pi pi-cog" aria-hidden="true" />
           <span>Configurações</span>
         </NavLink>
         <NavLink className="admin-sidebar-link" to="/">
-          <FaHouse aria-hidden="true" />
+          <i className="pi pi-home" aria-hidden="true" />
           <span>Ver Loja</span>
         </NavLink>
       </nav>

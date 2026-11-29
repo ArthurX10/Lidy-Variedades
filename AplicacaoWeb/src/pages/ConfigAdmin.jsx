@@ -2,8 +2,6 @@ import { useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import AdminSidebar from '../components/AdminSidebar';
-import { FaCheck, FaWhatsapp } from 'react-icons/fa';
-import { FaRegFlag } from 'react-icons/fa6';
 import './ConfigAdmin.css';
 import { useStoreSettings } from '../hooks/useStoreSettings';
 
@@ -62,7 +60,7 @@ const ConfigAdmin = () => {
             <div className="config-sections">
               <section className="config-card" aria-labelledby="config-whatsapp-title">
                   <div className="config-card-heading">
-                    <FaWhatsapp aria-hidden="true" />
+                    <i className="pi pi-whatsapp" aria-hidden="true" />
                     <div>
                       <h2 id="config-whatsapp-title">Atendimento via WhatsApp</h2>
                       <p>Defina o número usado no atendimento e nos pedidos.</p>
@@ -88,7 +86,7 @@ const ConfigAdmin = () => {
 
               <section className="config-card" aria-labelledby="config-banner-title">
                   <div className="config-card-heading">
-                    <FaRegFlag aria-hidden="true" />
+                    <i className="pi pi-flag" aria-hidden="true" />
                     <div>
                       <h2 id="config-banner-title">Banner de aviso</h2>
                       <p>Configure a mensagem exibida no topo da loja.</p>
@@ -156,7 +154,7 @@ const ConfigAdmin = () => {
           {erro && <p className="config-form-message config-form-error" role="alert">{erro}</p>}
           {sucesso && <p className="config-form-message config-form-success" role="status">{sucesso}</p>}
           <button className="config-save-button" type="submit" disabled={loading || salvando}>
-            <FaCheck aria-hidden="true" />
+            <i className="pi pi-check" aria-hidden="true" />
             {salvando ? 'Salvando...' : 'Salvar alterações'}
           </button>
         </form>

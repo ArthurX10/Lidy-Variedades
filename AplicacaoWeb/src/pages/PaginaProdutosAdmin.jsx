@@ -1,17 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  FaBox,
-  FaCheck,
-  FaClockRotateLeft,
-  FaFilter,
-  FaMagnifyingGlass,
-  FaPenToSquare,
-  FaPlus,
-  FaSliders,
-  FaTrashCan,
-  FaTriangleExclamation
-} from 'react-icons/fa6';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import AdminSidebar from '../components/AdminSidebar';
@@ -119,19 +107,19 @@ export default function PaginaProdutosAdmin() {
 
           <section className="admin-products-summary" aria-label="Resumo do estoque">
             <article className="admin-summary-card">
-              <FaSliders className="summary-icon summary-icon-total" aria-hidden="true" />
+              <i className="pi pi-filter summary-icon summary-icon-total" aria-hidden="true" />
               <div><span>Total de Produtos</span><strong>{resumoEstoque.total}</strong></div>
             </article>
             <article className="admin-summary-card">
-              <FaCheck className="summary-icon summary-icon-active" aria-hidden="true" />
+              <i className="pi pi-check summary-icon summary-icon-active" aria-hidden="true" />
               <div><span>Ativos</span><strong>{resumoEstoque.ativos}</strong></div>
             </article>
             <article className="admin-summary-card">
-              <FaTriangleExclamation className="summary-icon summary-icon-inactive" aria-hidden="true" />
+              <i className="pi pi-exclamation-triangle summary-icon summary-icon-inactive" aria-hidden="true" />
               <div><span>Inativos</span><strong>{resumoEstoque.inativos}</strong></div>
             </article>
             <article className="admin-summary-card">
-              <FaClockRotateLeft className="summary-icon summary-icon-low" aria-hidden="true" />
+              <i className="pi pi-undo summary-icon summary-icon-low" aria-hidden="true" />
               <div><span>Estoque baixo</span><strong>{resumoEstoque.baixo}</strong></div>
             </article>
           </section>
@@ -139,7 +127,7 @@ export default function PaginaProdutosAdmin() {
           <section className="admin-products-panel" aria-label="Lista de produtos">
             <div className="admin-products-toolbar">
               <label className="admin-products-search">
-                <FaMagnifyingGlass aria-hidden="true" />
+                <i className="pi pi-search" aria-hidden="true" />
                 <span className="visually-hidden">Buscar por nome ou categoria</span>
                 <input
                   type="search"
@@ -154,7 +142,7 @@ export default function PaginaProdutosAdmin() {
                 onClick={() => setMostrarFiltros((mostrar) => !mostrar)}
                 aria-expanded={mostrarFiltros}
               >
-                <FaFilter aria-hidden="true" />
+                <i className="pi pi-filter" aria-hidden="true" />
                 Filtros
               </button>
             </div>
@@ -237,7 +225,7 @@ export default function PaginaProdutosAdmin() {
                                 aria-label={`Editar ${produto.nome}`}
                                 title="Editar"
                               >
-                                <FaPenToSquare aria-hidden="true" />
+                                <i className="pi pi-pencil" aria-hidden="true" />
                               </Link>
                               <button
                                 type="button"
@@ -246,7 +234,7 @@ export default function PaginaProdutosAdmin() {
                                 aria-label={`Excluir ${produto.nome}`}
                                 title={excluindoId === produto.id ? 'Excluindo...' : 'Excluir'}
                               >
-                                <FaTrashCan aria-hidden="true" />
+                                <i className="pi pi-trash" aria-hidden="true" />
                               </button>
                             </div>
                           </td>
@@ -260,9 +248,9 @@ export default function PaginaProdutosAdmin() {
           </section>
 
           <div className="admin-products-bottom">
-            <span><FaBox aria-hidden="true" /> {produtosFiltrados.length} produto(s) exibido(s)</span>
+            <span><i className="pi pi-box" aria-hidden="true" /> {produtosFiltrados.length} produto(s) exibido(s)</span>
             <Link className="admin-primary-button" to="/admin/produtos/novo">
-              <FaPlus aria-hidden="true" />
+              <i className="pi pi-plus" aria-hidden="true" />
               Adicionar Produto
             </Link>
           </div>

@@ -2,16 +2,44 @@
 .idea/
 .vscode/
 *.iml
+*.ipr
+*.iws
 
 # OS
 Thumbs.db
 .DS_Store
 
-# Build outputs
+# Build outputs - Maven
 target/
-*.class
-*.jar
-!.mvn/wrapper/*.jar
+backend/target/
+desktop/target/
+**/*.class
+**/*.jar
 
-# Environment
+# Node.js builds
+AplicacaoWeb/node_modules/
+AplicacaoWeb/dist/
+
+# Environment files
 .env
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Package manager
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS-specific files
+Desktop.ini
+Thumbs.db
+
+# Documentation (reference materials)
+**/*.pdf
+**/*.docx
+
+# Backend db init (generated)
+backend/src/main/resources/db/

@@ -1,8 +1,13 @@
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL ||
-  'https://lidy-variedades.onrender.com'
+  'http://localhost:8080'
 ).replace(/\/$/, '');
-let csrfToken;
+
+// Chave para armazenamento do token CSRF
+const CSRF_TOKEN_KEY = 'csrfToken';
+
+// Recupera token do sessionStorage (sobrevive a refresh)
+let csrfToken = sessionStorage.getItem(CSRF_TOKEN_KEY);
 
 export class ApiError extends Error {
   constructor(message, status)  { 
@@ -50,23 +55,35 @@ async function getCsrfHeader() {
       throw new Error('A API não retornou o token de segurança CSRF.');
     }
     csrfToken = csrf.token;
+    // Persiste no sessionStorage para sobreviver a refresh
+    sessionStorage.setItem(CSRF_TOKEN_KEY, csrfToken);
   }
 
   return { 'X-XSRF-TOKEN': csrfToken };
 }
 
 async function mutate(path, method, body) {
-  const headers = await getCsrfHeader();
-  const result = await request(path, {
-    method,
-    headers,
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  try {
+    const headers = await getCsrfHeader();
+    const result = await request(path, {
+      method,
+      headers,
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
 
-  if (path === '/auth/login' || path === '/auth/logout') {
-    csrfToken = undefined;
+    if (path === '/auth/login' || path === '/auth/logout') {
+      csrfToken = undefined;
+      sessionStorage.removeItem(CSRF_TOKEN_KEY);
+    }
+    return result;
+  } catch (error) {
+    // Invalida token CSRF em erros de autorização
+    if (error.status === 403 || error.status === 401) {
+      csrfToken = undefined;
+      sessionStorage.removeItem(CSRF_TOKEN_KEY);
+    }
+    throw error;
   }
-  return result;
 }
 
 export function login(email, password) {
@@ -76,13 +93,23 @@ export function login(email, password) {
 export async function logout() {
   await mutate('/auth/logout', 'POST');
   csrfToken = undefined;
+  sessionStorage.removeItem(CSRF_TOKEN_KEY);
+  // Redireciona para página de login/administração
+  window.location.href = '/PaginaAdmin';
+}
+
+// Logout for session expiry (called from error interceptor)
+export function logoutForSessionExpiry() {
+  csrfToken = undefined;
+  sessionStorage.removeItem(CSRF_TOKEN_KEY);
+  window.location.href = '/PaginaAdmin';
 }
 
 export function getAdminSession() {
   return request('/auth/session');
 }
 
-export function getProducts() {
+export function getAdminProducts() {
   return request('/produtos');
 }
 

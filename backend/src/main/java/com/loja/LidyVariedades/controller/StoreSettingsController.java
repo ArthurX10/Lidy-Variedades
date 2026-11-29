@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(value = "/configuracoes", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = {"/configuracoes", "/api/desktop/configuracoes"}, produces = MediaType.APPLICATION_JSON_VALUE)
 public class StoreSettingsController {
 
     private static final long SETTINGS_ID = 1L;

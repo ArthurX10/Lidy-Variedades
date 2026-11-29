@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { FaRegCreditCard, FaWhatsapp } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import './PaginaProduto.css';
 import { useCart } from '../hooks/useCart';
@@ -84,7 +83,7 @@ const PaginaProduto = ({
 
             <div className="produto-parcelamento">
               <div className="produto-parcelamento-titulo">
-                <FaRegCreditCard aria-hidden="true" />
+                <i className="pi pi-credit-card" aria-hidden="true" />
                 <strong>Parcelamento</strong>
               </div>
               <p>
@@ -101,7 +100,7 @@ const PaginaProduto = ({
                 target="_blank"
                 rel="noreferrer"
               >
-                <FaWhatsapp aria-hidden="true" />
+                <i className="pi pi-whatsapp" aria-hidden="true" />
                 Solicitar via WhatsApp
               </a>
               <button

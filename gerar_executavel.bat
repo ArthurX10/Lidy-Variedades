@@ -10,14 +10,32 @@ echo             LIDY VARIEDADES
 echo  ============================================================
 echo.
 
-:: Configura o JAVA_HOME para o JDK correto
-set JAVA_HOME=C:\Program Files\Java\jdk-26.0.2
-set PATH=%JAVA_HOME%\bin;C:\Users\Arthur\Downloads\wix311;%PATH%
+:: ============================================================
+:: CONFIGURAÇÃO - pode ser sobrescrita por variáveis de ambiente
+:: ============================================================
+:: JAVA_HOME: caminho para o JDK 21+ (LTS)
+:: WIX_DIR: opcional - WiX 4.x (jpackage >= JDK 16 usa nativo)
+if "%JAVA_HOME%"=="" set JAVA_HOME=C:\Program Files\Java\jdk-21
+if "%WIX_DIR%"=="" set WIX_DIR=C:\wix4
 
+:: Adiciona ao PATH
+set PATH=%JAVA_HOME%\bin;%WIX_DIR%;%PATH%
+
+:: ============================================================
+:: VALIDAÇÕES
+:: ============================================================
 :: Verifica se o JDK existe
 if not exist "%JAVA_HOME%\bin\java.exe" (
     echo [ERRO] JDK nao encontrado em: %JAVA_HOME%
-    echo        Instale o JDK 21+ e ajuste o caminho no inicio deste arquivo.
+    echo        Instale o JDK 21+ e defina JAVA_HOME ou ajuste no script.
+    pause
+    exit /b 1
+)
+
+:: Verifica se jpackage existe
+if not exist "%JAVA_HOME%\bin\jpackage.exe" (
+    echo [ERRO] jpackage.exe nao encontrado em: %JAVA_HOME%\bin\
+    echo        Use JDK 16+ (jpackage incluido).
     pause
     exit /b 1
 )
@@ -32,7 +50,13 @@ if %errorlevel% neq 0 (
 
 echo [1/3] Compilando Backend Spring Boot...
 cd /d "%~dp0backend"
-call mvnw.cmd clean package -DskipTests -q
+:: BUILD_CLEAN pode ser usado para forçar clean total: se BUILD_CLEAN=true, faz clean+verify (testes)
+:: Por padrão, usa package -DskipTests para builds rápidos
+if /d "%BUILD_CLEAN%"=="true" (
+    call mvnw.cmd clean verify -q
+) else (
+    call mvnw.cmd clean package -DskipTests -q
+)
 if %errorlevel% neq 0 (
     echo.
     echo [ERRO] Falha ao compilar o Backend. Veja os erros acima.
@@ -44,7 +68,12 @@ echo       Backend compilado com sucesso!
 echo.
 echo [2/3] Compilando Desktop JavaFX...
 cd /d "%~dp0desktop"
-call mvnw.cmd clean package dependency:copy-dependencies -DskipTests -q
+:: BUILD_CLEAN pode ser usado para forçar clean total: se BUILD_CLEAN=true, faz clean+verify (testes)
+if /d "%BUILD_CLEAN%"=="true" (
+    call mvnw.cmd clean verify dependency:copy-dependencies -q
+) else (
+    call mvnw.cmd clean package dependency:copy-dependencies -DskipTests -q
+)
 if %errorlevel% neq 0 (
     echo.
     echo [ERRO] Falha ao compilar o Desktop. Veja os erros acima.
@@ -68,7 +97,7 @@ echo.
 echo  ============================================================
 echo   INSTALADOR GERADO COM SUCESSO!
 echo.
-echo   Local: C:\Users\Arthur\Downloads\Instalador_LidyVariedades\
+echo   Local: %~dp0Instalador_LidyVariedades\
 echo  ============================================================
 echo.
 pause

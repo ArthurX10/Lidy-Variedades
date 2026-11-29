@@ -7,6 +7,7 @@ public final class ApiConfig {
 
     private static final String DEFAULT_BASE_URL = "https://lidy-variedades.onrender.com";
     private static final String BASE_URL = loadBaseUrl();
+    private static final String DESKTOP_BASE_URL = BASE_URL + "/api/desktop";
 
     private ApiConfig() {}
 
@@ -14,8 +15,16 @@ public final class ApiConfig {
         return BASE_URL;
     }
 
+    public static String desktopBaseUrl() {
+        return DESKTOP_BASE_URL;
+    }
+
     public static URI uri() {
         return URI.create(BASE_URL);
+    }
+
+    public static URI desktopUri() {
+        return URI.create(DESKTOP_BASE_URL);
     }
 
     public static boolean isLocal() {

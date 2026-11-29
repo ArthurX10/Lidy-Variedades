@@ -28,8 +28,6 @@ import org.springframework.security.config.Customizer;
 @Configuration
 public class SecurityConfig {
 
-    private static final String PRODUCTION_FRONTEND_ORIGIN = "https://aplicacaoweb-eight.vercel.app";
-
     @Bean
     AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration)
         throws Exception {
@@ -65,7 +63,7 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(
         HttpSecurity http,
         AuthenticationManager authenticationManager,
-        @Value("${app.cookie.secure:true}") boolean secureCookies
+        @Value("${app.cookie.secure:false}") boolean secureCookies
     ) throws Exception {
         CookieCsrfTokenRepository csrfTokenRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfTokenRepository.setCookieCustomizer(cookie -> cookie.sameSite("None").secure(secureCookies));
@@ -75,13 +73,9 @@ public class SecurityConfig {
             .csrf(csrf -> csrf
                 .csrfTokenRepository(csrfTokenRepository)
                 .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
-                .ignoringRequestMatchers(request -> {
-                    String desktopCredential = request.getHeader(DesktopApiAuthenticationFilter.HEADER_NAME);
-                    return desktopCredential != null && !desktopCredential.isBlank();
-                })
             )
             .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/auth/csrf", "/auth/login").permitAll()
+                .requestMatchers("/auth/csrf", "/auth/login", "/auth/logout", "/auth/change-password").permitAll()
                 .requestMatchers(
                     HttpMethod.GET,
                     "/catalogo/produtos/**",
@@ -89,7 +83,7 @@ public class SecurityConfig {
                     "/marcas",
                     "/configuracoes"
                 ).permitAll()
-                .requestMatchers(HttpMethod.POST, "/vendas").permitAll()
+                .requestMatchers(HttpMethod.POST, "/catalogo/vendas").permitAll()
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
@@ -100,10 +94,27 @@ public class SecurityConfig {
             )
             .exceptionHandling(errors -> errors
                 .authenticationEntryPoint((request, response, exception) -> response.sendError(401))
+            );
+
+        return http.build();
+    }
+
+    @Bean
+    SecurityFilterChain desktopApiFilterChain(HttpSecurity http, AuthenticationManager authenticationManager) throws Exception {
+        http
+            .securityMatcher("/api/desktop/**")
+            .cors(cors -> {})
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(authorize -> authorize
+                .anyRequest().authenticated()
             )
             .addFilterBefore(
                 new DesktopApiAuthenticationFilter(authenticationManager),
                 org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class
+            )
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .exceptionHandling(errors -> errors
+                .authenticationEntryPoint((request, response, exception) -> response.sendError(401))
             );
 
         return http.build();
@@ -118,9 +129,6 @@ public class SecurityConfig {
             .map(String::trim)
             .filter(origin -> !origin.isEmpty())
             .toList());
-        if (!origins.contains(PRODUCTION_FRONTEND_ORIGIN)) {
-            origins.add(PRODUCTION_FRONTEND_ORIGIN);
-        }
         configuration.setAllowedOrigins(origins);
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Content-Type", "X-XSRF-TOKEN"));

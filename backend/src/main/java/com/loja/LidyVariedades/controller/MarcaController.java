@@ -8,7 +8,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping(value = "/marcas", produces = "application/json")
+@RequestMapping(value = {"/marcas", "/api/desktop/marcas"}, produces = "application/json")
 public class MarcaController {
     
     @Autowired

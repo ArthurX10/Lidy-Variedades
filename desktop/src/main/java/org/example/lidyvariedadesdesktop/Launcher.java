@@ -1,16 +1,23 @@
 package org.example.lidyvariedadesdesktop;
 
 import javafx.application.Application;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
+
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.net.URI;
 import java.net.Socket;
+import java.net.URI;
+import java.util.prefs.Preferences;
 
 import org.example.lidyvariedadesdesktop.service.ApiConfig;
 
+/**
+ * Launcher refatorado - usa Java Preferences API (seguro, multiplataforma)
+ * e diálogo JavaFX nativo (sem Swing).
+ */
 public class Launcher {
 
     private static Process backendProcess;
@@ -52,12 +59,24 @@ public class Launcher {
             }
 
             if (backendJar.exists()) {
-                // Lê as credenciais do banco a partir do db.properties
-                java.util.Properties dbProps = carregarConfiguracaoBanco(backendJar.getParentFile());
+                // Carrega credenciais do Preferences API (seguro, não texto plano)
+                String dbUrl = getDbPreference("url", "");
+                String dbUsername = getDbPreference("username", "");
+                String dbPassword = getDbPreference("password", "");
 
-                String dbUrl      = dbProps.getProperty("db.url", "").trim();
-                String dbUsername = dbProps.getProperty("db.username", "").trim();
-                String dbPassword = dbProps.getProperty("db.password", "").trim();
+                // Se não configurado, mostra diálogo
+                if (dbUrl.isEmpty() || dbUsername.isEmpty()) {
+                    String[] resultado = mostrarDialogoConfiguracao(dbUrl, dbUsername, dbPassword);
+                    if (resultado != null) {
+                        dbUrl = resultado[0];
+                        dbUsername = resultado[1];
+                        dbPassword = resultado[2];
+                        // Salva no Preferences API
+                        setDbPreference("url", dbUrl);
+                        setDbPreference("username", dbUsername);
+                        setDbPreference("password", dbPassword);
+                    }
+                }
 
                 // Descobre o executável java correto (bundled runtime ou sistema)
                 String javaExec = "java";
@@ -104,89 +123,84 @@ public class Launcher {
         }
     }
 
-    /**
-     * Carrega as configurações do banco do arquivo db.properties.
-     * Se o arquivo não existir ou estiver incompleto, abre um diálogo
-     * de configuração e salva os dados para as próximas execuções.
-     */
-    private static java.util.Properties carregarConfiguracaoBanco(File dir) {
-        File configFile = new File(dir, "db.properties");
-        java.util.Properties props = new java.util.Properties();
+    // ==== Preferences API ====
 
-        if (configFile.exists()) {
-            try (FileReader reader = new FileReader(configFile)) {
-                props.load(reader);
-                String url  = props.getProperty("db.url", "").trim();
-                String user = props.getProperty("db.username", "").trim();
-                // Configurações completas — pode usar direto
-                if (!url.isEmpty() && !user.isEmpty()) {
-                    System.out.println("Configuracao de banco carregada de: " + configFile.getAbsolutePath());
-                    return props;
-                }
-            } catch (IOException e) {
-                System.err.println("Erro ao ler db.properties: " + e.getMessage());
-            }
-        }
-
-        // Arquivo ausente ou incompleto → pede ao usuário
-        String[] resultado = mostrarDialogoConfiguracao(props);
-
-        if (resultado != null) {
-            props.setProperty("db.url",      resultado[0]);
-            props.setProperty("db.username", resultado[1]);
-            props.setProperty("db.password", resultado[2]);
-
-            try (FileWriter writer = new FileWriter(configFile)) {
-                props.store(writer, "Configuracao do Banco de Dados - Lidy Variedades");
-                System.out.println("Configuracoes salvas em: " + configFile.getAbsolutePath());
-            } catch (IOException e) {
-                System.err.println("Nao foi possivel salvar db.properties: " + e.getMessage());
-            }
-        }
-
-        return props;
+    private static Preferences getPrefs() {
+        return Preferences.userNodeForPackage(Launcher.class);
     }
 
+    private static String getDbPreference(String key, String defaultValue) {
+        return getPrefs().get("db." + key, defaultValue);
+    }
+
+    private static void setDbPreference(String key, String value) {
+        getPrefs().put("db." + key, value);
+    }
+
+    // ==== Diálogo JavaFX ====
+
     /**
-     * Exibe um diálogo Swing simples para o usuário informar as credenciais
-     * do banco de dados. Retorna {url, username, password} ou null se cancelado.
+     * Exibe um diálogo JavaFX nativo para configurar conexão com banco.
+     * Retorna {url, username, password} ou null se cancelado.
      */
-    private static String[] mostrarDialogoConfiguracao(java.util.Properties props) {
-        try {
-            javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) {}
+    private static String[] mostrarDialogoConfiguracao(String url, String user, String pass) {
+        Dialog<String[]> dialog = new Dialog<>();
+        dialog.setTitle("Lidy Variedades — Configuração do Banco de Dados");
+        dialog.setHeaderText("Primeira execução — configure a conexão com o banco de dados.\nEsta configuração será salva e não será pedida novamente.");
 
-        javax.swing.JTextField txtUrl = new javax.swing.JTextField(
-            props.getProperty("db.url", "jdbc:postgresql://HOST:5432/NOME_DO_BANCO"), 38);
-        javax.swing.JTextField txtUser = new javax.swing.JTextField(
-            props.getProperty("db.username", ""), 25);
-        javax.swing.JPasswordField txtPass = new javax.swing.JPasswordField(
-            props.getProperty("db.password", ""), 25);
+        ButtonType okButtonType = new ButtonType("Conectar", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(okButtonType, ButtonType.CANCEL);
 
-        Object[] message = {
-            "Primeira execução — configure a conexão com o banco de dados.",
-            "Esta configuração será salva e não será pedida novamente.",
-            " ",
-            "URL de Conexão:", txtUrl,
-            "Usuário:", txtUser,
-            "Senha:", txtPass
-        };
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new javafx.geometry.Insets(20, 150, 10, 10));
 
-        int opt = javax.swing.JOptionPane.showConfirmDialog(
-            null,
-            message,
-            "Lidy Variedades — Configuração do Banco de Dados",
-            javax.swing.JOptionPane.OK_CANCEL_OPTION,
-            javax.swing.JOptionPane.PLAIN_MESSAGE
-        );
+        TextField txtUrl = new TextField(url.isEmpty() ? "jdbc:postgresql://HOST:5432/NOME_DO_BANCO" : url);
+        txtUrl.setPromptText("jdbc:postgresql://HOST:5432/NOME_DO_BANCO");
+        txtUrl.setPrefWidth(350);
 
-        if (opt == javax.swing.JOptionPane.OK_OPTION) {
-            return new String[]{
-                txtUrl.getText().trim(),
-                txtUser.getText().trim(),
-                new String(txtPass.getPassword()).trim()
-            };
+        TextField txtUser = new TextField(user);
+        txtUser.setPromptText("Usuário do banco");
+        txtUser.setPrefWidth(250);
+
+        PasswordField txtPass = new PasswordField();
+        txtPass.setText(pass);
+        txtPass.setPromptText("Senha do banco");
+        txtPass.setPrefWidth(250);
+
+        grid.add(new Label("URL de Conexão:"), 0, 0);
+        grid.add(txtUrl, 1, 0);
+        grid.add(new Label("Usuário:"), 0, 1);
+        grid.add(txtUser, 1, 1);
+        grid.add(new Label("Senha:"), 0, 2);
+        grid.add(txtPass, 1, 2);
+
+        dialog.getDialogPane().setContent(grid);
+
+        // Validação: habilita OK apenas se campos obrigatórios preenchidos
+        txtUrl.textProperty().addListener((obs, old, val) -> validarCampos(dialog, okButtonType, txtUrl, txtUser));
+        txtUser.textProperty().addListener((obs, old, val) -> validarCampos(dialog, okButtonType, txtUrl, txtUser));
+        validarCampos(dialog, okButtonType, txtUrl, txtUser);
+
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == okButtonType) {
+                return new String[]{
+                    txtUrl.getText().trim(),
+                    txtUser.getText().trim(),
+                    txtPass.getText().trim()
+                };
+            }
+            return null;
+        });
+
+        return dialog.showAndWait().orElse(null);
+    }
+
+    private static void validarCampos(Dialog<?> dialog, ButtonType okButtonType, TextField txtUrl, TextField txtUser) {
+        Button okButton = (Button) dialog.getDialogPane().lookupButton(okButtonType);
+        if (okButton != null) {
+            okButton.setDisable(txtUrl.getText().trim().isEmpty() || txtUser.getText().trim().isEmpty());
         }
-        return null;
     }
 }

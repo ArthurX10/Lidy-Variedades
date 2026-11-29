@@ -25,6 +25,9 @@ public class ItemVenda{
     private Integer quantidade;
     private BigDecimal precoUnitario;
     private BigDecimal precoTotal;
+    
+    @Column(name = "preco_custo")
+    private BigDecimal precoCusto;
 
 
     public ItemVenda() {}
@@ -46,4 +49,7 @@ public class ItemVenda{
 
     public BigDecimal getPrecoTotal(){return precoTotal;}
     public void setPrecoTotal(BigDecimal precoTotal){this.precoTotal = precoTotal;}
+    
+    public BigDecimal getPrecoCusto(){return precoCusto;}
+    public void setPrecoCusto(BigDecimal precoCusto){this.precoCusto = precoCusto;}
 }

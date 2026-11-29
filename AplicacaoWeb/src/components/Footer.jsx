@@ -1,6 +1,4 @@
 import './Footer.css';
-import { FaWhatsapp, FaInstagram, FaLocationDot, FaClock } from 'react-icons/fa6';
-import { IoLogoWhatsapp } from 'react-icons/io';
 import { NavLink } from 'react-router-dom';
 import { useStoreSettings } from '../hooks/useStoreSettings';
 
@@ -44,11 +42,11 @@ const Footer = () => {
         </p>
         <div className="footer-sociais">
           <a href={`https://wa.me/${telefone}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
-            <FaWhatsapp size={22} />
+            <i className="pi pi-whatsapp" aria-hidden="true" />
           </a>
           {settings?.instagramUrl && (
             <a href={settings.instagramUrl} target="_blank" rel="noreferrer" aria-label={settings.instagramProfile || 'Instagram'}>
-              <FaInstagram size={22} />
+              <i className="pi pi-instagram" aria-hidden="true" />
             </a>
           )}
         </div>
@@ -59,15 +57,15 @@ const Footer = () => {
         <h3 className="footer-col-titulo">Fale Conosco</h3>
         <ul className="footer-info-lista">
           <li>
-            <FaLocationDot size={14} />
+            <i className="pi pi-map-marker" aria-hidden="true" />
             <span>Sítio Cruz das Almas, Zona Rural<br />Guaraciaba do Norte – CE</span>
           </li>
           <li>
-            <IoLogoWhatsapp size={14} />
+            <i className="pi pi-whatsapp" aria-hidden="true" />
             <span>{formatarTelefone(settings?.whatsappNumber)}</span>
           </li>
           <li>
-            <FaClock size={14} />
+            <i className="pi pi-clock" aria-hidden="true" />
             <span>Seg a Sex: 08h às 18h<br />Sábado: 08h às 13h</span>
           </li>
         </ul>

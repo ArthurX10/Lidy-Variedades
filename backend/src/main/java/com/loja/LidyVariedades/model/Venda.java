@@ -20,12 +20,14 @@ public class Venda{
     @JoinColumn(name = "cliente_id")
     private Cliente cliente;
 
-    @OneToMany(mappedBy = "venda", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "venda", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemVenda> itensVenda = new ArrayList<>();
 
     private BigDecimal totalVenda = BigDecimal.ZERO;
-    private String formaPagamento;
+    @Enumerated(EnumType.STRING)
+    private FormaPagamento formaPagamento;
     private LocalDateTime dataVenda = LocalDateTime.now();
+    private BigDecimal lucro = BigDecimal.ZERO;
 
 
     public Venda(){}
@@ -42,12 +44,14 @@ public class Venda{
     public BigDecimal getTotalVenda(){return totalVenda;}
     public void setTotalVenda(BigDecimal TotalVenda){this.totalVenda = TotalVenda;}
 
-    public String getFormaPagamento(){return formaPagamento;}
-    public void setFormaPagamento(String formaPagamento){this.formaPagamento = formaPagamento;}
+    public FormaPagamento getFormaPagamento(){return formaPagamento;}
+    public void setFormaPagamento(FormaPagamento formaPagamento){this.formaPagamento = formaPagamento;}
 
     public LocalDateTime getDataVenda(){return dataVenda;}
     public void setDataVenda(LocalDateTime dataVenda){this.dataVenda = dataVenda;}
-
+    
+    public BigDecimal getLucro(){return lucro;}
+    public void setLucro(BigDecimal lucro){this.lucro = lucro;}
 
 
 }

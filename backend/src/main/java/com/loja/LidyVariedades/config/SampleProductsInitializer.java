@@ -15,6 +15,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 
 @Component
 @ConditionalOnProperty(name = "app.seed.sample-products", havingValue = "true")
@@ -25,20 +27,31 @@ public class SampleProductsInitializer implements CommandLineRunner {
     private final ProdutoRepository produtoRepository;
     private final CategoriaRepository categoriaRepository;
     private final MarcaRepository marcaRepository;
+    private final EntityManager entityManager;
 
     public SampleProductsInitializer(
         ProdutoRepository produtoRepository,
         CategoriaRepository categoriaRepository,
-        MarcaRepository marcaRepository
+        MarcaRepository marcaRepository,
+        EntityManager entityManager
     ) {
         this.produtoRepository = produtoRepository;
         this.categoriaRepository = categoriaRepository;
         this.marcaRepository = marcaRepository;
+        this.entityManager = entityManager;
     }
 
     @Override
     @Transactional
     public void run(String... args) {
+        // Lock na tabela de produtos para evitar race condition entre múltiplas instâncias
+        try {
+            entityManager.createNativeQuery("SELECT 1 FROM produtos FOR UPDATE NOWAIT").getSingleResult();
+        } catch (Exception e) {
+            logger.info("Outra instância já está inicializando produtos de exemplo. Pulando...");
+            return;
+        }
+
         if (produtoRepository.count() > 0) {
             logger.info("Carga de produtos de exemplo ignorada: já existem produtos cadastrados.");
             return;
