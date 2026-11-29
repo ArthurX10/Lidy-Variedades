@@ -52,7 +52,7 @@
   background-color: #fff0f5;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .banner-oferta-container {
     margin: 28px 0 40px;
     padding: 34px 22px;

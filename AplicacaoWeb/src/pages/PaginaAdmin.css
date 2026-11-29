@@ -1,87 +1,183 @@
 .admin-page {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .admin-container {
-    display: grid;
-    flex: 1;
-    place-items: center;
-    padding: 32px 16px;
-    background: #fffafb;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 32px 16px;
+  background: #fffafb;
 }
 
 .admin-card {
-    width: min(100%, 350px);
-    min-height: 300px;
-    overflow: hidden;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 2px 3px rgb(0 0 0 / 20%);
-    font-family: Arial, sans-serif;
-
+  width: min(100%, 350px);
+  min-height: 300px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 3px rgb(0 0 0 / 20%);
+  font-family: Arial, sans-serif;
 
 }
 
 .admin-card-header {
-    padding: 18px 14px;
-    background: #1a1118;
-    color: #fff;
-    text-align: center;
+  padding: 18px 14px;
+  background: #1a1118;
+  color: #fff;
+  text-align: center;
 }
 
 .admin-card-header h2 {
-    font-size: 20px;
-    font-weight: 500;
+  font-size: 20px;
+  font-weight: 500;
 }
 
 
 .admin-card-header p {
-    font-size: 10px;
+  font-size: 10px;
 }
 
 .admin-card-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px;
 }
 
 
 .admin-card-fields label{
-    font-size: 12px;
+  font-size: 12px;
 }
 
 
 .admin-card-fields input{
-    width: 100%;
-    height: 38px;
-    padding: 0 12px;
-    border: 1px solid #ddd;
-    border-radius: 999px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
 }
 
 .admin-card-fields button {
-    height: 42px;
-    margin-top: 10px;
-    border: 0;
-    border-radius: 999px;
-    background: #e50070;
-    font-weight: 700;
-    cursor: pointer;
-    width: 100%;
-    color: #fff; 
-    font-size: 16px;
+  height: 42px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #e50070;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  color: #fff; 
+  font-size: 16px;
 }
 
 .admin-form-error {
-    color: #a11b31;
-    font-size: 12px;
+  color: #a11b31;
+  font-size: 12px;
 }
 
 .admin-card-fields button:disabled {
-    opacity: 0.7;
-    cursor: wait;
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+  .admin-page {
+    padding: 24px 16px;
+  }
+
+  .admin-container {
+    padding: 24px 12px;
+  }
+
+  .admin-card {
+    width: 95%;
+    min-height: auto;
+    min-width: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-page {
+    min-height: auto;
+  }
+
+  .admin-container {
+    padding: 16px 10px;
+  }
+
+  .admin-card {
+    width: 100%;
+    min-height: auto;
+    min-width: 300px;
+    border-radius: 12px;
+  }
+
+  .admin-card-header {
+    padding: 14px 12px;
+  }
+
+  .admin-card-header h2 {
+    font-size: clamp(16px, 4vw, 18px);
+  }
+
+  .admin-card-header p {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  .admin-card-fields {
+    padding: 16px;
+  }
+
+  .admin-card-fields label {
+    font-size: 11px;
+  }
+
+  .admin-card-fields input {
+    min-height: 36px;
+    padding: 0 10px;
+  }
+
+  .admin-card-fields button {
+    height: 40px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-container {
+    padding: 12px 8px;
+  }
+
+  .admin-card {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .admin-card-header {
+    padding: 12px 10px;
+  }
+
+  .admin-card-fields {
+    padding: 12px;
+  }
+
+  .admin-card-fields label {
+    font-size: 10px;
+  }
+
+  .admin-card-fields input {
+    min-height: 34px;
+  }
+
+  .admin-card-fields button {
+    height: 38px;
+  }
 }

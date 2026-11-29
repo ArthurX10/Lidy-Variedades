@@ -180,132 +180,132 @@
     outline-offset: 3px;
 }
 
-@media (min-width: 1101px) and (max-width: 1280px) {
-    .header-content {
-        padding-right: 24px;
-        padding-left: 24px;
-    }
+@media (max-width: 1024px) {
+  .header-content {
+      padding-right: 24px;
+      padding-left: 24px;
+  }
 
-    .header-left {
-        gap: 24px;
-    }
+  .header-left {
+      gap: 24px;
+  }
 
-    .menu {
-        gap: 18px;
-    }
+  .menu {
+      gap: 18px;
+  }
 
-    .search-input {
-        width: clamp(220px, 26vw, 320px);
-    }
+  .search-input {
+      width: clamp(220px, 28vw, 320px);
+  }
 
-    .header-right {
-        gap: 16px;
-    }
+  .header-right {
+      gap: 16px;
+  }
 }
 
-@media (max-width: 1100px) {
-    .header-content {
-        height: auto;
-        min-height: 80px;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 8px 12px;
-        padding: 12px 24px;
-    }
+@media (max-width: 768px) {
+  .header-content {
+      height: auto;
+      min-height: 80px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 12px 24px;
+  }
 
-    .header-left,
-    .header-right {
-        display: contents;
-    }
+  .header-left,
+  .header-right {
+      display: contents;
+  }
 
-    .menu-toggle {
-        order: 1;
-        display: flex;
-        min-width: 44px;
-        min-height: 44px;
-        align-items: center;
-        justify-content: center;
-        border: 0;
-        background: none;
-        color: inherit;
-        font-size: 1.3rem;
-        cursor: pointer;
-    }
+  .menu-toggle {
+      order: 1;
+      display: flex;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: none;
+      color: inherit;
+      font-size: 1.3rem;
+      cursor: pointer;
+  }
 
-    .header-logo {
-        order: 2;
-        margin-right: auto;
-    }
+  .header-logo {
+      order: 2;
+      margin-right: auto;
+  }
 
-    .header-cart-link {
-        order: 3;
-        min-height: 44px;
-    }
+  .header-cart-link {
+      order: 3;
+      min-height: 44px;
+  }
 
-    .header-whatsapp {
-        order: 4;
-        min-height: 44px;
-    }
+  .header-whatsapp {
+      order: 4;
+      min-height: 44px;
+  }
 
-    .header-search {
-        order: 5;
-        flex: 1 1 100%;
-        max-width: none;
-    }
+  .header-search {
+      order: 5;
+      flex: 1 1 100%;
+      max-width: none;
+  }
 
-    .header-search .search-field,
-    .search-input {
-        width: 100%;
-    }
+  .header-search .search-field,
+  .search-input {
+      width: 100%;
+  }
 
-    .search-input {
-        font-size: 16px;
-    }
+  .search-input {
+      font-size: 16px;
+  }
 
-    .nav-links {
-        order: 6;
-        display: none;
-        flex: 1 1 100%;
-        width: 100%;
-        min-width: 0;
-    }
+  .nav-links {
+      order: 6;
+      display: none;
+      flex: 1 1 100%;
+      width: 100%;
+      min-width: 0;
+  }
 
-    .nav-links.aberto {
-        display: block;
-    }
+  .nav-links.aberto {
+      display: block;
+  }
 
-    .menu {
-        flex-direction: column;
-        gap: 0;
-    }
+  .menu {
+      flex-direction: column;
+      gap: 0;
+  }
 
-    .menu a {
-        display: block;
-        padding: 14px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-    }
+  .menu a {
+      display: block;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
 }
 
-@media (max-width: 520px) {
-    .header-content {
-        gap: 8px;
-        padding: 12px 16px;
-    }
+@media (max-width: 480px) {
+  .header-content {
+      gap: 8px;
+      padding: 12px 16px;
+  }
 
-    .logo-text {
-        font-size: clamp(18px, 5vw, 24px);
-    }
+  .logo-text {
+      font-size: clamp(18px, 5vw, 24px);
+  }
 
-    .header-cart-link {
-        gap: 5px;
-    }
+  .header-cart-link {
+      gap: 5px;
+  }
 
-    .header-cart-label {
-        display: none;
-    }
+  .header-cart-label {
+      display: none;
+  }
 
-    .store-announcement {
-        padding: 8px 12px;
-        font-size: 12px;
-    }
+  .store-announcement {
+      padding: 8px 12px;
+      font-size: 12px;
+  }
 }

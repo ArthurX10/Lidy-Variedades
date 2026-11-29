@@ -200,7 +200,7 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .config-dashboard {
     flex-direction: column;
   }

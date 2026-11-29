@@ -109,35 +109,35 @@
     text-decoration: none;
 }
 
-@media (max-width: 520px) {
-    .produto-card {
-        padding: 12px;
-        border-radius: 12px;
-    }
+@media (max-width: 480px) {
+  .produto-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
 
-    .produto-img-container {
-        height: clamp(135px, 40vw, 180px);
-        padding: 8px;
-        margin-bottom: 10px;
-    }
+  .produto-img-container {
+    height: clamp(135px, 40vw, 180px);
+    padding: 8px;
+    margin-bottom: 10px;
+  }
 
-    .produto-nome {
-        font-size: 14px;
-    }
+  .produto-nome {
+    font-size: 14px;
+  }
 
-    .produto-descricao {
-        font-size: 12px;
-        margin-bottom: 8px;
-    }
+  .produto-descricao {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
 
-    .produto-preco-novo {
-        margin-bottom: 10px;
-        font-size: 17px;
-    }
+  .produto-preco-novo {
+    margin-bottom: 10px;
+    font-size: 17px;
+  }
 
-    .produto-btn-comprar {
-        width: 100%;
-        padding: 9px 10px;
-        font-size: 12px;
-    }
+  .produto-btn-comprar {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
 }

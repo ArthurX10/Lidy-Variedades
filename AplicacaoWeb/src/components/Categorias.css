@@ -79,46 +79,46 @@
     color: #777777;
 }
 
-@media (max-width: 760px) {
-    .categoria-section {
-        padding: 44px 24px;
-    }
+@media (max-width: 768px) {
+  .categoria-section {
+    padding: 44px 24px;
+  }
 
-    .categoria-header h2 {
-        font-size: clamp(27px, 6vw, 34px);
-    }
+  .categoria-header h2 {
+    font-size: clamp(27px, 6vw, 34px);
+  }
 
-    .categorias-header p {
-        margin-bottom: 28px;
-        font-size: 16px;
-    }
+  .categorias-header p {
+    margin-bottom: 28px;
+    font-size: 16px;
+  }
 
-    .categorias-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px 14px;
-    }
+  .categorias-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
 
-    .categoria-img-container {
-        height: clamp(150px, 40vw, 220px);
-    }
+  .categoria-img-container {
+    height: clamp(150px, 40vw, 220px);
+  }
 
-    .categoria-card h3 {
-        margin-top: 10px;
-        font-size: 17px;
-    }
+  .categoria-card h3 {
+    margin-top: 10px;
+    font-size: 17px;
+  }
 
-    .categoria-card span {
-        font-size: 12px;
-    }
+  .categoria-card span {
+    font-size: 12px;
+  }
 }
 
-@media (max-width: 380px) {
-    .categoria-section {
-        padding-right: 16px;
-        padding-left: 16px;
-    }
+@media (max-width: 480px) {
+  .categoria-section {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
 
-    .categorias-grid {
-        gap: 16px 10px;
-    }
+  .categorias-grid {
+    gap: 16px 10px;
+  }
 }

@@ -116,7 +116,7 @@
   text-decoration: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .carrinho-page {
     padding: 28px 16px 42px;
   }

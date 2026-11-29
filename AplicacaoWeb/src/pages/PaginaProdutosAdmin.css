@@ -464,7 +464,7 @@
   color: #30272e;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .admin-products-container {
     width: 100%;
     padding-right: 18px;
@@ -567,7 +567,7 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 360px) {
   .admin-products-container {
     padding-right: 10px;
     padding-left: 10px;

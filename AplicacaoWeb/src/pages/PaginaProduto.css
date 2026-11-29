@@ -289,7 +289,7 @@
   background: #a0134a;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .produto-detalhe {
     gap: 32px;
   }
@@ -299,7 +299,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
   .pagina-produto {
     padding: 24px 18px 36px;
   }

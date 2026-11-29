@@ -48,7 +48,7 @@
   background: #a90052;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 480px) {
   .localizacao-page {
     padding: 28px 16px;
   }
